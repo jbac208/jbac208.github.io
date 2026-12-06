@@ -197,11 +197,25 @@ td {
 
 // Home page -------------------------------------------------------------------
 
-// Photo and links, floated right like a Wikipedia infobox.
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) $profile-width;
+  gap: 1.5 * $space;
+  align-items: start;
+}
+
+.hero-bio p {
+  margin: 0 0 0.75em;
+}
+
+.hero-bio p:last-of-type {
+  margin-bottom: 0;
+}
+
+// Photo and links, styled like a Wikipedia infobox beside the bio.
 .profile {
-  float: right;
   width: $profile-width;
-  margin: 0 0 $space $space;
+  margin: 0;
   text-align: center;
 }
 
@@ -218,11 +232,94 @@ td {
   font-size: 0.9em;
 }
 
-// On a phone there isn't room for text beside the photo,
-// so it sits above the text instead, centered.
+.home-section {
+  margin-top: 2.5 * $space;
+  padding-top: 1.5 * $space;
+  border-top: 1px solid $color-rule;
+}
+
+.home-section > h2 {
+  margin: 0 0 1.25rem;
+}
+
+// Link pills ------------------------------------------------------------------
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+  align-items: center;
+}
+
+.link-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24em 0.72em;
+  border: 1px solid $color-rule;
+  border-radius: 4px;
+  background: #fff;
+  color: $color-accent;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.link-pill:hover {
+  border-color: $color-accent;
+  background: #f4f8fd;
+  text-decoration: none;
+}
+
+// Publications ----------------------------------------------------------------
+
+.pub-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub-item {
+  margin-bottom: 1.15rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid $color-rule;
+}
+
+.pub-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.pub-title {
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pub-authors {
+  margin-bottom: 0.15rem;
+  font-size: 0.94em;
+}
+
+.pub-venue {
+  margin-bottom: 0.55rem;
+  color: $color-muted;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+
+// Responsive adjustments ------------------------------------------------------
+
 @media (max-width: $narrow) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space;
+  }
+
   .profile {
-    float: none;
-    margin: 0 auto $space;
+    order: -1;
+    margin: 0 auto;
   }
 }
