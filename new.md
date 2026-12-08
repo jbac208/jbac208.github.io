@@ -11,4 +11,5 @@ Changes to this site, newest first.
   - YYYY-MM-DD — What changed.
 {% endcomment %}
 
+- 2026-12-07 - Acrostic #1 posted.
 - 2026-09-14 — Site created.
