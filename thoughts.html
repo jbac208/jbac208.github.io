@@ -10,6 +10,9 @@ permalink: /thoughts/
   <li>
     <time datetime="{{ thought.date | date_to_xmlschema }}">{{ thought.date | date: "%Y-%m-%d" }}</time>
     <a href="{{ thought.url }}">{{ thought.title | escape }}</a>
+    {%- if thought.layout == "acrostic" %}
+    <span class="post-tag">acrostic</span>
+    {%- endif %}
   </li>
   {% endfor %}
 </ul>

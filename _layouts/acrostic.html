@@ -1,0 +1,85 @@
+---
+layout: default
+---
+{%- comment -%}
+  Layout for daily acrostic poems in _thoughts/.
+  Write the poem in front matter under `poem: |` (blank lines create stanza
+  breaks), and add an optional reflection note in the Markdown body below.
+{%- endcomment -%}
+
+{%- comment -%} Capture a single literal newline for splitting `page.poem`. {%- endcomment -%}
+{% capture newline %}
+{% endcapture %}
+
+{%- assign acrostics = site.thoughts | where: "layout", "acrostic" | sort: "date" -%}
+{%- assign prev_acrostic = nil -%}
+{%- assign next_acrostic = nil -%}
+{%- assign found_current = false -%}
+{%- for item in acrostics -%}
+  {%- if found_current and next_acrostic == nil -%}
+    {%- assign next_acrostic = item -%}
+  {%- elsif item.url == page.url -%}
+    {%- assign found_current = true -%}
+  {%- elsif found_current == false -%}
+    {%- assign prev_acrostic = item -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign poem_lines = nil -%}
+{%- if page.poem -%}
+  {%- assign poem_lines = page.poem | strip | split: newline -%}
+{%- elsif page.lines -%}
+  {%- assign poem_lines = page.lines -%}
+{%- endif -%}
+
+{%- assign note_html = content | strip -%}
+
+<article class="acrostic">
+  <header>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_long_string }}</time>
+      &middot; Daily Acrostic{%- if page.number %} #{{ page.number }}{%- endif -%}
+    </p>
+  </header>
+
+  {%- if poem_lines -%}
+  <div class="acrostic-poem">
+    {%- assign prev_blank = false -%}
+    {%- for raw_line in poem_lines -%}
+      {%- assign line = raw_line | strip -%}
+      {%- if line == "" -%}
+        {%- unless prev_blank -%}
+    <div class="acrostic-break" aria-hidden="true"></div>
+          {%- assign prev_blank = true -%}
+        {%- endunless -%}
+      {%- else -%}
+        {%- assign lead = line | slice: 0, 1 -%}
+        {%- assign rest = line | slice: 1, line.size -%}
+    <p class="acrostic-line"><span class="acrostic-lead">{{ lead | escape }}</span>{{ rest | escape }}</p>
+        {%- assign prev_blank = false -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- endif -%}
+
+  {%- if note_html != "" -%}
+  <div class="acrostic-note">
+    {{ content }}
+  </div>
+  {%- endif -%}
+
+  <nav class="acrostic-nav" aria-label="Acrostic navigation">
+    <span class="acrostic-nav-prev">
+      {%- if prev_acrostic -%}
+      <a href="{{ prev_acrostic.url }}">&larr; {% if prev_acrostic.number %}#{{ prev_acrostic.number }} {% endif %}{{ prev_acrostic.title | escape }}</a>
+      {%- endif -%}
+    </span>
+    <a class="acrostic-nav-all" href="/thoughts/">All thoughts</a>
+    <span class="acrostic-nav-next">
+      {%- if next_acrostic -%}
+      <a href="{{ next_acrostic.url }}">{% if next_acrostic.number %}#{{ next_acrostic.number }} {% endif %}{{ next_acrostic.title | escape }} &rarr;</a>
+      {%- endif -%}
+    </span>
+  </nav>
+</article>

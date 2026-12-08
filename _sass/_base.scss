@@ -186,6 +186,7 @@ td {
 .post-list li {
   display: flex;
   flex-wrap: wrap;  // title drops below the date on narrow screens
+  align-items: baseline;
   gap: 0 1em;
   margin-bottom: 0.5em;
 }
@@ -193,6 +194,99 @@ td {
 .post-list time {
   color: $color-muted;
   font-variant-numeric: tabular-nums; // dates line up in a column
+}
+
+.post-tag {
+  padding: 0.05em 0.48em;
+  border: 1px solid $color-rule;
+  border-radius: 3px;
+  color: $color-muted;
+  font-family: $font-mono;
+  font-size: 0.72em;
+  line-height: 1.4;
+}
+
+// Acrostic poems --------------------------------------------------------------
+
+.acrostic header h1 {
+  margin-bottom: 0.15em;
+}
+
+.acrostic header .post-meta {
+  margin-bottom: 1.4em;
+  font-size: 0.92em;
+}
+
+.acrostic-poem {
+  margin: 0;
+  padding: 0.1em 0 0.1em 1.15rem;
+  border-left: 2px solid $color-rule;
+}
+
+.acrostic-line {
+  margin: 0;
+  padding-left: 1.15em; // wrapped lines hang cleanly under the verse
+  text-indent: -1.15em;
+  line-height: 1.68;
+}
+
+.acrostic-lead {
+  color: $color-text;
+  font-weight: 700;
+  font-size: 1.22em;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.acrostic-break {
+  height: 0.85em;
+}
+
+.acrostic-note {
+  margin-top: 1.5em;
+  color: $color-muted;
+  font-size: 0.94em;
+  font-style: italic;
+}
+
+.acrostic-note::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: $color-rule;
+  margin-bottom: 1em;
+}
+
+.acrostic-note p:last-child {
+  margin-bottom: 0;
+}
+
+.acrostic-note em {
+  font-style: normal;
+}
+
+.acrostic-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  margin-top: 2em;
+  font-size: 0.875em;
+  color: $color-muted;
+}
+
+.acrostic-nav-prev {
+  justify-self: start;
+}
+
+.acrostic-nav-all {
+  justify-self: center;
+}
+
+.acrostic-nav-next {
+  justify-self: end;
+  text-align: right;
 }
 
 // Home page -------------------------------------------------------------------
@@ -321,5 +415,11 @@ td {
   .profile {
     order: -1;
     margin: 0 auto;
+  }
+
+  .acrostic-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
   }
 }
